@@ -73,4 +73,29 @@ describe('PostDesignerComponent pages', () => {
       { number: 1, content: [{ type: 'PARAGRAPH', value: '' }] }
     ]);
   });
+
+  it('creates, edits, and exports a title block', () => {
+    const article = new HeadLine({ pages: [{ number: 1, content: [] }] });
+    const dataService = jasmine.createSpyObj<DataService>('DataService', ['GetAll', 'Get']);
+    dataService.GetAll.and.returnValue([article]);
+    const component = new PostDesignerComponent(dataService);
+    component.ngOnInit();
+    component.contentType = 'TITLE';
+
+    component.addContent();
+    const block = component.selectedPage!.content[0];
+    if (block.type !== 'TITLE') {
+      fail('Expected a title block');
+      return;
+    }
+
+    const input = document.createElement('input');
+    input.value = 'A section title';
+    input.addEventListener('input', event => component.updateContentTitle(block, event));
+    input.dispatchEvent(new Event('input'));
+
+    expect(JSON.parse(component.jsonOutput).pages[0].content).toEqual([
+      { type: 'TITLE', value: 'A section title' }
+    ]);
+  });
 });

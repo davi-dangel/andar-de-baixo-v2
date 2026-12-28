@@ -87,6 +87,12 @@
                           <textarea [value]="block.value" (input)="updateParagraph(block, $event)"></textarea>
                         </label>
                       }
+                      @case ('TITLE') {
+                        <label>
+                          Title text
+                          <input type="text" [value]="block.value" (input)="updateContentTitle(block, $event)">
+                        </label>
+                      }
                       @case ('POEM') {
                         <label>
                           Poem lines <span>One line per verse.</span>

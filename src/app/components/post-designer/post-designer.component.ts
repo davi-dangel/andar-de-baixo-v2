@@ -6,10 +6,11 @@ import { ContentGallery, Image } from '../../models/content-gallery.model';
 import { ContentIframe, Iframe } from '../../models/content-iframe.model';
 import { ContentImage } from '../../models/content-image.model';
 import { ContentPoem } from '../../models/content-poem.model';
+import { ContentTitle } from '../../models/content-title.model';
 import { ContentText } from '../../models/content-text.model';
 import { DataService } from '../../services/data.service';
 
-type ContentType = 'PARAGRAPH' | 'POEM' | 'IMAGE' | 'IFRAME' | 'GALLERY';
+type ContentType = 'PARAGRAPH' | 'TITLE' | 'POEM' | 'IMAGE' | 'IFRAME' | 'GALLERY';
 
 @Component({
   selector: 'app-post-designer',
@@ -25,6 +26,7 @@ export class PostDesignerComponent implements OnInit {
   public expandedBlockIndex = 0;
   public readonly contentTypes: { type: ContentType; label: string }[] = [
     { type: 'PARAGRAPH', label: 'Paragraph' },
+    { type: 'TITLE', label: 'Title' },
     { type: 'POEM', label: 'Poem' },
     { type: 'IMAGE', label: 'Image' },
     { type: 'IFRAME', label: 'Iframe' },
@@ -109,6 +111,11 @@ export class PostDesignerComponent implements OnInit {
     this.copyMessage = '';
   }
 
+  updateContentTitle(block: ContentTitle, event: Event): void {
+    block.value = (event.target as HTMLInputElement).value;
+    this.copyMessage = '';
+  }
+
   updatePoem(block: ContentPoem, event: Event): void {
     block.value = (event.target as HTMLTextAreaElement).value.split(/\r?\n/);
     this.copyMessage = '';
@@ -169,6 +176,8 @@ export class PostDesignerComponent implements OnInit {
   private createContentBlock(type: ContentType): ArticleContent {
     switch (type) {
       case 'PARAGRAPH':
+        return { type, value: '' };
+      case 'TITLE':
         return { type, value: '' };
       case 'POEM':
         return { type, value: [] };
