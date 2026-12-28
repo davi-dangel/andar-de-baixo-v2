@@ -37,6 +37,10 @@
                     <app-paragraph [value]="item.value"></app-paragraph>
                 }
 
+                @if (item.type === 'TITLE') {
+                    <h2 class="content-title">{{item.value}}</h2>
+                }
+
                 @if (item.type === 'POEM') {
                     <app-poem [value]="item.value"></app-poem>
                 }

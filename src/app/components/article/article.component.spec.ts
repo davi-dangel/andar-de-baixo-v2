@@ -54,4 +54,44 @@ describe('ArticleComponent pages', () => {
     expect(paragraphs()).toEqual(['First page']);
     expect(pageButtons(navigations[0])).toEqual(['Próxima']);
   });
+
+  it('renders page two of the Portugal article when navigating forward', async () => {
+    await TestBed.configureTestingModule({
+      imports: [ArticleComponent],
+      providers: [
+        { provide: ActivatedRoute, useValue: { snapshot: { params: { id: 28 } } } },
+        { provide: DataService, useClass: DataService }
+      ]
+    }).compileComponents();
+
+    const fixture = TestBed.createComponent(ArticleComponent);
+    fixture.detectChanges();
+
+    const nextButton = fixture.nativeElement.querySelector('.page-navigation button') as HTMLButtonElement;
+    nextButton.click();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('.page-counter')?.textContent?.trim()).toBe('Página 2 de 2');
+    expect(fixture.nativeElement.querySelector('app-poem p')?.textContent?.trim())
+      .toBe('Gosto de ouvir o português do Brasil');
+  });
+
+  it('renders title content as a section heading', async () => {
+    const article = new HeadLine({
+      pages: [{ number: 1, content: [{ type: 'TITLE', value: 'A section title' }] }]
+    });
+    await TestBed.configureTestingModule({
+      imports: [ArticleComponent],
+      providers: [
+        { provide: ActivatedRoute, useValue: { snapshot: { params: { id: 1 } } } },
+        { provide: DataService, useValue: { Get: () => article } }
+      ]
+    }).compileComponents();
+
+    const fixture = TestBed.createComponent(ArticleComponent);
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('.article-content h2')?.textContent?.trim())
+      .toBe('A section title');
+  });
 });

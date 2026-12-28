@@ -75,6 +75,19 @@
     text-align: justify;
 }
 
+.content-title {
+    margin: 1.5em 0 0.6em;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5em;
+    line-height: 1.2;
+    text-align: left;
+    break-before: avoid;
+    break-inside: avoid;
+    break-after: avoid;
+    column-span: none;
+    overflow-wrap: anywhere;
+}
+
 @media (max-width: 480px) {
     .article-content {
         text-align: left;
@@ -130,6 +143,8 @@
 
     app-paragraph {
         display: block;
+        break-inside: avoid;
+        break-after: avoid;
     }
 
     app-poem,
